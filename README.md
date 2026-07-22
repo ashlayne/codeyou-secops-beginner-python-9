@@ -1,3 +1,4 @@
+<!-- 
 # 🐍 Python Assignment
 
 ## Ironclad Unified Inventory CLI
@@ -315,8 +316,8 @@ def quick_test():
 if __name__ == "__main__":
     quick_test()
 ```
-
----
+-->
+<!-- ---
 
 # Part 3 — Walkthrough: Inventory Manager (Composition)
 Create a file called `inventory_manager.py` and put the following InventoryManager in it.
@@ -452,13 +453,40 @@ python main.py search --query windows --source all
 python main.py search --query "Windows 11" --source all
 python main.py search --query "Windows 11" --source all --limit 500
 python main.py stats --source all
-```
+``` -->
+
+# Schema Mapping Notes Per Part 5
 
 ---
 
-# Part 5 — Required Student Work
+ | Field Name 1                  | Field Name 2            | Field Name 3               | Class Property | Data Type / Enum Conversion | Purpose in Inventory CLI |
+| ----------------------------- | ----------------------- | -------------------------- | -------------- | --------------------------- | ------------------------ |
+| NETBOX.id | QUALYS.asset_id         | CROWDSTRIKE.sensor_id      | uid            |                             |                          |
+| NETBOX.device_name            | QUALYS.hostname         | CROWDSTRIKE.hostname       | hostname       |                             |                          |
+| NETBOX.primary_ip             | QUALYS.ip_address       | CROWDSTRIKE.external_ip    | ip_addr        |                             |                          |
+| NETBOX.platform               | QUALYS.operating_system | CROWDSTRIKE.os_version     | platform_os    |                             |                          |
+| NETBOX.last_updated           | QUALYS.last_scan        | CROWDSTRIKE.last_seen      | updtd          |                             |                          |
+| NETBOX.tenant                 | QUALYS.asset_group      |                            | dept           |                             |                          |
+| NETBOX.device_role            |                         |                            | device_role    |                             |                          |
+| NETBOX.site                   |                         |                            | location       |                             |                          |
+| NETBOX.status                 |                         |                            | status         |                             |                          |
+| NETBOX.environment            |                         |                            | environment    |                             |                          |
+|                               | QUALYS.agent_installed  |                            | inst_bool      |                             |                          |
+|                               | QUALYS.internet_exposed |                            | exp_bool       |                             |                          |
+|                               | QUALYS.criticality      |                            | criticality    |                             |                          |
+|                               |                         | CROWDSTRIKE.local_ip       | local_ip       |                             |                          |
+|                               |                         | CROWDSTRIKE.logged_in_user | user           |                             |                          |
+|                               |                         | CROWDSTRIKE.device_type    | dev_type       |                             |                          |
+|                               |                         | CROWDSTRIKE.policy_appied  | policy         |                             |                          |
+|                               |                         | CROWDSTRIKE.first_seen     | first_seen     |                             |                          |
 
-## A) Schema mapping notes (graded)
+
+
+<!-- --- -->
+
+<!-- # Part 5 — Required Student Work -->
+
+<!-- ## A) Schema mapping notes (graded)
 
 In `README.md`, include a section:
 
@@ -472,44 +500,54 @@ Note that you DO NOT have to use all properties on the inventory item, but you n
 
 Your `Asset.summary()` should look consistent across sources.
 
----
+--- -->
+<!-- 
+# Part 6 — Challenge Extensions (Choose 3) -->
 
-# Part 6 — Challenge Extensions (Choose 3)
+<!-- ### Challenge A — Deduplicate by hostname
 
-### Challenge A — Deduplicate by hostname
-
-If hostname matches across sources, treat as the same asset and keep a list of sources seen.
-
+If hostname matches across sources, treat as the same asset and keep a list of sources seen. -->
+<!-- 
 ### Challenge B — Filters on `list`
 
 Add optional flags:
 
 * `--os`
 * `--environment`
-* `--owner`
+* `--owner` -->
 
-### Challenge C — Output formats
+<!-- ### Challenge C — Output formats
 
 Support:
 
 * `--format table` (default)
-* `--format json`
+* `--format json` -->
 
-### Challenge D — Find by IP
+<!-- ### Challenge D — Find by IP
 
 Add:
 
 ```bash
 python main.py find-ip --ip 10.0.0.5
-```
+``` -->
 
-### Challenge E — Cache to disk
+<!-- ### Challenge E — Cache to disk
 
 Save pulled normalized assets to `inventory_cache.json` and allow `--from-cache` options when using the `search` and `list` commands which should use the `inventory_cache.json` as the inventory source instead of the API urls.
 
----
+--- -->
 
-# Deliverables
+# CLI Commands
+
+## positional arguments: {pull,list,search,stats,find-ip}
+
+* pull                Pull inventory from a source
+* list                List assets
+* search              Search assets by keyword
+* stats               Show counts by source
+* find-ip             Find assets by IP address
+
+<!-- # Deliverables
 
 Submit:
 
@@ -547,4 +585,4 @@ Your design should make it easy to later add:
 * vulnerability enrichment API calls
 * Trello card creation for prioritized items
 
-Stop at inventory normalization and CLI operations for this assignment.
+Stop at inventory normalization and CLI operations for this assignment. -->
